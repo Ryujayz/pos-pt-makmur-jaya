@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --color-sidebar: #1e293b;
+  --color-accent: #0f766e;
+  --color-bg: #f8fafc;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: #0f172a;
+  font-family: Inter, "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Cetak struk: hanya elemen #receipt-print yang tampil */
+@media print {
+  @page {
+    margin: 4mm;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  #receipt-print,
+  #receipt-print * {
+    visibility: visible !important;
+  }
+  #receipt-print {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    padding: 0;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
